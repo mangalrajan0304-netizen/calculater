@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+  }
+}
+
+/* Precision micro-tactile key feedback */
+.studio-key {
+  transition:
+    transform 90ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease,
+    opacity 120ms ease;
+}
+
+.studio-key[data-pressed="true"],
+.studio-key:active {
+  transform: scale(0.965);
+}
+
+/* Clean minimal scrollbar for calculation ledger */
+.tape-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.tape-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tape-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+.dark .tape-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-key {
+    transition: none;
+  }
+  .studio-key[data-pressed="true"],
+  .studio-key:active {
+    transform: none;
+  }
+}

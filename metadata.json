@@ -1,0 +1,6 @@
+{
+  "name": "Calcule",
+  "description": "A tactile, precision desk calculator with real-time evaluation, calculation tape history, full keyboard support, and light/dark themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
